@@ -1,0 +1,13 @@
+{
+  "name": "mingyue-digital-garden",
+  "version": "2.0.0",
+  "private": true,
+  "description": "我心如明月个人数字花园，支持 Markdown 内容管理、项目编辑、点赞、评价与协作建议。",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

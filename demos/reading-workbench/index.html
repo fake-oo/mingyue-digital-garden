@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>阅读工作台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lucide.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="阅读工作台首页">
+        <span class="brand-mark">阅</span>
+        <span>
+          <strong>阅读工作台</strong>
+          <small>进度、摘要与结构</small>
+        </span>
+      </a>
+
+      <label class="book-field">
+        <span>当前书目</span>
+        <select id="book-select" aria-label="切换书籍"></select>
+      </label>
+
+      <div class="book-summary">
+        <div class="cover-wrap">
+          <img id="book-cover" alt="">
+          <span id="cover-fallback" aria-hidden="true">阅</span>
+        </div>
+        <div class="book-copy">
+          <h2 id="book-title">正在载入</h2>
+          <p id="book-author">—</p>
+          <span id="book-category">—</span>
+          <span id="book-source-mode" class="source-mode">—</span>
+        </div>
+      </div>
+
+      <div class="progress-summary">
+        <svg class="progress-ring" viewBox="0 0 80 80" aria-hidden="true">
+          <circle class="ring-track" cx="40" cy="40" r="32"></circle>
+          <circle class="ring-value" id="ring-value" cx="40" cy="40" r="32"></circle>
+        </svg>
+        <div>
+          <strong id="side-progress">0%</strong>
+          <span id="side-position">尚未同步</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="工作台视图">
+        <button type="button" class="nav-item" data-view="shelf">
+          <i data-lucide="library-big"></i><span>书架</span>
+        </button>
+        <button type="button" class="nav-item is-active" data-view="overview">
+          <i data-lucide="layout-dashboard"></i><span>总览</span>
+        </button>
+        <button type="button" class="nav-item" data-view="chapters">
+          <i data-lucide="list-tree"></i><span>章节</span>
+        </button>
+        <button type="button" class="nav-item" data-view="summaries">
+          <i data-lucide="book-open-text"></i><span>摘要</span>
+        </button>
+        <button type="button" class="nav-item" data-view="mindmap">
+          <i data-lucide="network"></i><span>结构图</span>
+        </button>
+        <button type="button" class="nav-item" data-view="cards">
+          <i data-lucide="gallery-vertical-end"></i><span>闪卡</span>
+        </button>
+        <button type="button" class="nav-item" data-view="chat">
+          <i data-lucide="message-square-text"></i><span>陪读对话</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="foot-row"><i data-lucide="shield-check"></i><span>数据保存在本地</span></div>
+        <p id="source-note">尚未载入数据。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">阅读工作台</p>
+          <h1 id="page-title">总览</h1>
+        </div>
+        <div class="top-actions">
+          <span class="sync-note" id="sync-note">尚未同步</span>
+          <button class="outline-button" id="refresh-progress" type="button" aria-label="同步微信读书进度" title="同步微信读书进度">
+            <i data-lucide="refresh-cw"></i><span>同步进度</span>
+          </button>
+          <a class="outline-button" id="open-book" href="#" target="_blank" rel="noreferrer" aria-label="打开微信读书原书" title="打开微信读书原书">
+            <i data-lucide="external-link"></i><span>打开原书</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="view" id="view-shelf" data-view-panel="shelf">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">我的书架</p>
+              <h2>正在读、准备读和已经读完的书</h2>
+            </div>
+            <span class="data-badge" id="shelf-count">0 本</span>
+          </div>
+          <div class="metric-strip" id="shelf-stats"></div>
+          <section class="panel shelf-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">本地书架</p>
+                <h3>点击一本书进入它的阅读工作台</h3>
+              </div>
+              <span class="quiet-text">数据来自微信读书同步</span>
+            </div>
+            <div class="shelf-grid" id="shelf-grid"></div>
+          </section>
+        </section>
+
+        <section class="view is-active" id="view-overview" data-view-panel="overview">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">当前阅读位置</p>
+              <h2 id="overview-heading">从目录与阅读痕迹看见整本书</h2>
+            </div>
+            <span class="data-badge" id="overview-confidence">结构化摘要</span>
+          </div>
+
+          <div class="metric-strip" id="metric-strip"></div>
+
+          <div class="overview-grid">
+            <section class="panel focus-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-label">本周焦点</p>
+                  <h3 id="focus-title">—</h3>
+                </div>
+                <span class="mode-tag" id="focus-mode">—</span>
+              </div>
+              <p class="focus-copy" id="focus-copy">—</p>
+              <div class="focus-numbers">
+                <div><span>本周预算</span><strong id="focus-budget">—</strong></div>
+                <div><span>预计推进到</span><strong id="focus-target">—</strong></div>
+                <div><span>阅读速度</span><strong id="focus-speed">—</strong></div>
+              </div>
+            </section>
+
+            <section class="panel today-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-label">今天</p>
+                  <h3 id="today-title">—</h3>
+                </div>
+                <span class="minutes-tag" id="today-minutes">—</span>
+              </div>
+              <p id="today-copy">—</p>
+              <div class="today-chapters" id="today-chapters"></div>
+              <div class="today-question">
+                <span>只回答一个问题</span>
+                <strong id="today-question">今天读到的内容，改变了我的哪个判断？</strong>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel chapter-track-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">全书轨迹</p>
+                <h3>81 章阅读位置</h3>
+              </div>
+              <div class="legend">
+                <span><i class="dot read"></i>已读</span>
+                <span><i class="dot current"></i>当前</span>
+                <span><i class="dot planned"></i>本周</span>
+                <span><i class="dot deferred"></i>暂缓</span>
+              </div>
+            </div>
+            <div class="chapter-strip" id="chapter-strip" aria-label="章节进度"></div>
+            <div class="chapter-strip-caption">
+              <span id="current-chapter-label">当前章节</span>
+              <span id="current-excerpt">—</span>
+            </div>
+          </section>
+
+          <div class="overview-bottom">
+            <section class="panel highlight-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="section-label">你的阅读痕迹</p>
+                  <h3>最近划线</h3>
+                </div>
+                <button class="text-button" id="view-all-highlights" type="button">
+                  查看章节<i data-lucide="arrow-right"></i>
+                </button>
+              </div>
+              <div class="highlight-list" id="recent-highlights"></div>
+            </section>
+
+            <section class="panel thesis-panel">
+              <p class="section-label">全书母题</p>
+              <h3>这本书到底在解决什么</h3>
+              <blockquote id="book-thesis">—</blockquote>
+              <div class="theme-bars" id="theme-bars"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-chapters" data-view-panel="chapters">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">章节目录</p>
+              <h2>阅读位置与章节线索</h2>
+            </div>
+            <span class="data-badge">点击章节查看划线</span>
+          </div>
+
+          <div class="chapter-toolbar">
+            <label class="search-field">
+              <i data-lucide="search"></i>
+              <input id="chapter-search" type="search" placeholder="搜索章节、摘要或划线">
+            </label>
+            <div class="segmented" id="chapter-filters" aria-label="章节筛选">
+              <button class="is-active" type="button" data-filter="all">全部</button>
+              <button type="button" data-filter="read">已读</button>
+              <button type="button" data-filter="planned">本周</button>
+              <button type="button" data-filter="highlight">有划线</button>
+            </div>
+          </div>
+
+          <div class="chapters-layout">
+            <section class="panel chapter-list-panel">
+              <div class="chapter-list-head">
+                <span id="chapter-count">—</span>
+                <span>字数</span>
+                <span>状态</span>
+              </div>
+              <div class="chapter-list" id="chapter-list"></div>
+            </section>
+            <aside class="panel chapter-detail" id="chapter-detail">
+              <p class="empty-copy">选择一章查看阅读线索。</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-summaries" data-view-panel="summaries">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">摘要切换</p>
+              <h2>按全书结构阅读，而不是堆叠金句</h2>
+            </div>
+            <span class="data-badge">AI 综合 · 非原文</span>
+          </div>
+
+          <div class="summary-tabs" id="summary-tabs"></div>
+          <div class="summary-layout">
+            <article class="panel summary-main" id="summary-main"></article>
+            <aside class="panel summary-side" id="summary-side"></aside>
+          </div>
+          <section class="panel theme-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">划线分布</p>
+                <h3>你目前最关注的主题</h3>
+              </div>
+              <span class="quiet-text">根据章节位置归类</span>
+            </div>
+            <div class="theme-detail-bars" id="theme-detail-bars"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-mindmap" data-view-panel="mindmap">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">全书结构图</p>
+              <h2>先写自己的结构，再对照参考结构</h2>
+            </div>
+            <span class="data-badge" id="mindmap-confidence">—</span>
+          </div>
+
+          <section class="panel user-map-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">第一部分 · 我的创作</p>
+                <h3>按自己的理解搭建全书结构</h3>
+              </div>
+              <span class="save-state" id="user-map-status">尚未载入</span>
+            </div>
+            <div class="user-map-layout">
+              <div class="user-map-editor-wrap">
+                <textarea
+                  id="user-map-editor"
+                  spellcheck="false"
+                  placeholder="先不要看参考结构。写下你的中心问题、主线、证据、反例和行动。"></textarea>
+                <div class="user-map-actions">
+                  <button class="secondary-button" type="button" data-user-map-action="template">
+                    <i data-lucide="file-pen-line"></i><span>插入写作模板</span>
+                  </button>
+                  <button class="primary-button" type="button" data-user-map-action="save">
+                    <i data-lucide="save"></i><span>保存我的结构</span>
+                  </button>
+                  <button class="secondary-button" type="button" data-user-map-action="review">
+                    <i data-lucide="message-square-text"></i><span>让陪读 Agent 对照</span>
+                  </button>
+                </div>
+              </div>
+              <aside class="user-map-guide">
+                <p class="section-label">写作格式</p>
+                <h4>不是写读后感，而是写结构</h4>
+                <ol>
+                  <li>作者想解决的中心问题。</li>
+                  <li>三到五条主论点及证据。</li>
+                  <li>你自己的补充或不同意见。</li>
+                  <li>反例、边界条件和仍不清楚的地方。</li>
+                  <li>这周能够验证的一个行动。</li>
+                </ol>
+                <p>先写完并保存，再切换视线查看右侧参考结构。重复这个过程，而不是一次照抄。</p>
+              </aside>
+            </div>
+          </section>
+
+          <div class="reference-heading">
+            <div>
+              <p class="section-label">第二部分 · 参考结构</p>
+              <h3>AI 根据书籍数据整理的结构</h3>
+            </div>
+            <span class="quiet-text">这是对照材料，不是标准答案</span>
+          </div>
+
+          <div class="mindmap-toolbar">
+            <div class="legend map-legend">
+              <span><i class="dot teal"></i>方向</span>
+              <span><i class="dot ochre"></i>行动</span>
+              <span><i class="dot plum"></i>资产</span>
+              <span><i class="dot blue"></i>边界</span>
+            </div>
+            <div class="map-actions">
+              <button type="button" class="icon-button" id="zoom-out" title="缩小" aria-label="缩小">
+                <i data-lucide="minus"></i>
+              </button>
+              <button type="button" class="icon-button" id="zoom-reset" title="重置缩放" aria-label="重置缩放">
+                <i data-lucide="scan"></i>
+              </button>
+              <button type="button" class="icon-button" id="zoom-in" title="放大" aria-label="放大">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mindmap-layout">
+            <div class="panel mindmap-canvas">
+              <svg id="mindmap-svg" viewBox="0 0 760 720" role="img" aria-label="全书思维导图"></svg>
+            </div>
+            <aside class="panel mindmap-inspector" id="mindmap-inspector"></aside>
+          </div>
+
+          <section class="panel map-prompt">
+            <div>
+              <p class="section-label">对照规则</p>
+              <h3>先判断差异，再决定是否需要修改自己</h3>
+            </div>
+            <p>逐项比较中心问题、主论点、证据和边界。不要因为参考结构更完整就直接覆盖自己的写法，只吸收能够被证据说服的部分。</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-cards" data-view-panel="cards">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">闪卡复盘</p>
+              <h2>把与你有关的观点变成可反复思考的问题</h2>
+            </div>
+            <span class="data-badge" id="card-count-badge">0 张</span>
+          </div>
+
+          <div class="card-toolbar">
+            <div class="segmented" id="card-scope">
+              <button class="is-active" type="button" data-card-scope="book">当前书</button>
+              <button type="button" data-card-scope="all">全部书</button>
+            </div>
+            <span class="quiet-text">翻面后记录“再想一次”或“记住了”，状态只保存在本机。</span>
+          </div>
+
+          <div class="flashcard-layout">
+            <section class="panel flashcard-stage" id="flashcard-stage"></section>
+            <aside class="panel flashcard-side" id="flashcard-side"></aside>
+          </div>
+
+          <section class="panel card-library-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-label">卡片库</p>
+                <h3>所有闪卡</h3>
+              </div>
+              <span class="quiet-text" id="card-library-count">0 张</span>
+            </div>
+            <div class="card-library" id="card-library"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-chat" data-view-panel="chat">
+          <div class="view-heading">
+            <div>
+              <p class="section-label">第六部分 · 陪读 Agent</p>
+              <h2>围绕这本书、你的结构和这张闪卡继续追问</h2>
+            </div>
+            <span class="data-badge" id="chat-status-badge">检查配置</span>
+          </div>
+
+          <div class="chat-layout">
+            <section class="panel chat-panel">
+              <div class="chat-head">
+                <div>
+                  <p class="section-label">本地对话记录</p>
+                  <h3 id="chat-heading">陪读对话</h3>
+                </div>
+                <span class="chat-context-chip" id="chat-context-chip">整本书</span>
+              </div>
+              <div class="chat-messages" id="chat-messages"></div>
+              <form class="chat-form" id="chat-form">
+                <textarea
+                  id="chat-input"
+                  rows="3"
+                  placeholder="例如：我的一年计划应该聚焦，但十年计划是否应该保留多个方向？"></textarea>
+                <div class="chat-form-foot">
+                  <span>Enter 发送，Shift + Enter 换行。上下文保存在本机。</span>
+                  <button class="primary-button" id="chat-send" type="submit">
+                    <i data-lucide="send"></i><span>发送</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="panel chat-side">
+              <p class="section-label">当前上下文</p>
+              <h3 id="chat-side-title">—</h3>
+              <div class="chat-context-list" id="chat-context-list"></div>
+              <div class="quick-prompts" id="quick-prompts"></div>
+              <div class="chat-privacy">
+                <i data-lucide="shield-check"></i>
+                <p>对话记录和个人结构保存在本地。每次回答时，相关摘要、划线与你输入的问题会发送给所配置的大模型。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

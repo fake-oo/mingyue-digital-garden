@@ -1,0 +1,306 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "site": {
+    "name": "我心如明月",
+    "tagline": "路从现在开始……"
+  },
+  "topics": [
+    {
+      "id": "reading-system",
+      "title": "阅读系统",
+      "description": "从收藏知识转向验证理解，让阅读产生位置、问题和下一步。",
+      "order": 1,
+      "groups": [
+        {
+          "id": "book-output",
+          "title": "书籍与输出",
+          "kind": "book"
+        },
+        {
+          "id": "reading-methods",
+          "title": "方法与实验",
+          "kind": "experiment"
+        }
+      ]
+    },
+    {
+      "id": "ai-agent",
+      "title": "AI Agent",
+      "description": "从工具调用走向可验证的行动循环，理解上下文、约束与反馈。",
+      "order": 2,
+      "groups": [
+        {
+          "id": "agent-concepts",
+          "title": "核心概念",
+          "kind": "article"
+        },
+        {
+          "id": "agent-tools",
+          "title": "工具与实现",
+          "kind": "experiment"
+        }
+      ]
+    },
+    {
+      "id": "personal-system",
+      "title": "个人系统",
+      "description": "减少自我审判，增加可重复的节奏、证据与修复机制。",
+      "order": 3,
+      "groups": [
+        {
+          "id": "system-principles",
+          "title": "原则与判断",
+          "kind": "thought"
+        },
+        {
+          "id": "system-reviews",
+          "title": "运行复盘",
+          "kind": "review"
+        }
+      ]
+    },
+    {
+      "id": "content-production",
+      "title": "内容生产",
+      "description": "把输入转成可以复用、可以讨论、可以继续迭代的公开资产。",
+      "order": 4,
+      "groups": [
+        {
+          "id": "content-articles",
+          "title": "方法与文章",
+          "kind": "article"
+        },
+        {
+          "id": "content-project-docs",
+          "title": "项目文档",
+          "kind": "article"
+        }
+      ]
+    },
+    {
+      "id": "annual-review",
+      "title": "年度复盘",
+      "description": "用更长的时间尺度检查方向、代价和真正发生的变化。",
+      "order": 5,
+      "groups": [
+        {
+          "id": "review-2026",
+          "title": "2026 年度",
+          "kind": "review"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "reading-system",
+      "title": "阅读工作台",
+      "subtitle": "把阅读变成可行动的反馈回路",
+      "year": "2026",
+      "releaseDate": "2026-10-27",
+      "order": 1,
+      "category": "product",
+      "categoryLabel": "产品 / 阅读系统",
+      "summary": "把一本厚的书拆成每天可执行的阅读位置，让摘录、结构、闪卡和复习计划彼此连接。",
+      "description": "这不是一个只负责记录进度的工具。它从当前阅读位置出发，把章节结构、个人划线、核心问题和复习动作放在同一个工作台里，减少读完却无法复用的断裂感。",
+      "image": "assets/reading-workbench.png",
+      "imageAlt": "阅读工作台总览界面，展示阅读进度、章节结构和个人划线",
+      "tags": [
+        "阅读",
+        "知识管理",
+        "AI Agent",
+        "本地优先"
+      ],
+      "demoUrl": "demos/reading-workbench/index.html",
+      "docUrl": "demos/reading-workbench/README.md",
+      "codeUrl": "demos/reading-workbench/app.js",
+      "stack": [
+        "Python",
+        "JavaScript",
+        "HTML / CSS",
+        "Local JSON"
+      ],
+      "highlights": [
+        "以当前阅读位置为中心，而不是以书架数量为中心",
+        "将章节结构、个人划线、摘要和闪卡组织成连续上下文",
+        "同步数据保存在本地，降低个人信息进入外部服务的风险"
+      ]
+    },
+    {
+      "id": "personal-os",
+      "title": "个人运行系统",
+      "subtitle": "从唯一关键结果出发，用证据校正行动",
+      "year": "2026",
+      "releaseDate": "2026-10-08",
+      "order": 2,
+      "category": "system",
+      "categoryLabel": "系统 / 个人管理",
+      "summary": "用事实记录行动证据，再把偏离转化为下一周的修复动作。",
+      "description": "系统不把一次未完成解释为意志薄弱。它先记录场景、代价和真实行动，再通过日、周、月三种节奏找到重复模式，让下一步更小、更具体、更可验证。",
+      "image": "assets/personal-os.png",
+      "imageAlt": "个人运行系统界面，展示每日关键结果、行动证据与复盘",
+      "tags": [
+        "个人系统",
+        "行为设计",
+        "复盘",
+        "Local-first"
+      ],
+      "demoUrl": "demos/personal-os/index.html",
+      "docUrl": "demos/personal-os/README.md",
+      "codeUrl": "demos/personal-os/app.js",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "localStorage"
+      ],
+      "highlights": [
+        "每日只保留一个关键结果，其他任务必须为它让路",
+        "用行动证据代替情绪化自我评价",
+        "将卡点升级为环境、流程或反馈机制问题，而不是人格问题"
+      ]
+    },
+    {
+      "id": "shijian-calendar",
+      "title": "时笺桌面日历",
+      "subtitle": "让每天的计划与灵感留在日历里",
+      "year": "2026",
+      "releaseDate": "2026-09-21",
+      "order": 3,
+      "category": "tool",
+      "categoryLabel": "工具 / 本地记录",
+      "summary": "把每天的计划、灵感和备忘放回日历本身，让记录足够快，也让数据停留在自己的设备里。",
+      "description": "这个桌面日历围绕快速写下一句话设计。月历负责空间定位，编辑区负责即时记录，本月记录和今日概览负责让过去的输入重新出现，而不是写完就消失在列表里。",
+      "image": "assets/shijian-calendar.png",
+      "imageAlt": "时笺桌面日历界面，展示月历、当天记录与内容编辑区",
+      "tags": [
+        "桌面工具",
+        "日历",
+        "本地优先",
+        "记录"
+      ],
+      "demoUrl": "demos/shijian-calendar/index.html",
+      "docUrl": "demos/shijian-calendar/README.md",
+      "codeUrl": "demos/shijian-calendar/app.js",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "localStorage"
+      ],
+      "highlights": [
+        "月历、当天记录和编辑区共享同一套日期状态",
+        "输入后自动保存，并可从日历格直接看见内容摘要",
+        "支持 JSON 导入导出，内容仅保存在本地浏览器"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "reading-feedback-loop",
+      "title": "阅读不是收藏，而是反馈回路",
+      "date": "2026-10-27",
+      "topicId": "reading-system",
+      "groupId": "book-output",
+      "kind": "book",
+      "status": "evergreen",
+      "author": "我心如明月",
+      "source": "《体验派人生》",
+      "summary": "一本书真正开始发挥作用，不是在划线的时候，而是在它改变下一次判断的时候。",
+      "tags": [
+        "阅读",
+        "行动",
+        "复盘",
+        "知识管理"
+      ],
+      "markdown": "## 摘录只是原料\n\n摘录让我知道某句话曾经击中我，但并不知道我是否理解了它，更不知道它是否会改变行动。\n\n## 让阅读留下位置\n\n更可靠的做法是让每一次阅读都留下三个位置：\n\n- 我现在读到哪里\n- 这一章在解决什么问题\n- 下一步能用它验证什么\n\n> 阅读进度因此不再只是百分比，而是一个可以继续推进的行动坐标。\n\n## 复习必须形成问题\n\n闪卡也不应承担背完整本书的任务。它只负责召回最关键的判断，让我在不翻书的时候仍能重新组织问题。\n\n无法形成问题的句子，先不进入复习系统。\n\n## 如何判断一次阅读有效\n\n评价一次阅读是否有效，我会看一周后是否还能说清核心判断，以及是否有一个现实动作因为它发生了变化。"
+    },
+    {
+      "id": "agent-skill-loop",
+      "title": "从 LLM 到 Agent Skill：能力如何被封装",
+      "date": "2026-08-16",
+      "topicId": "ai-agent",
+      "groupId": "agent-concepts",
+      "kind": "article",
+      "status": "growing",
+      "author": "我心如明月",
+      "source": "LLM to Agent Skill",
+      "summary": "可靠 agent 的关键不只是模型能力，而是上下文、工具、约束与验证如何被组织成一个可重复循环。",
+      "tags": [
+        "AI Agent",
+        "Skill",
+        "上下文",
+        "工具调用"
+      ],
+      "markdown": "## 生成与行动之间\n\n大模型擅长生成，但真正的 agent 必须在现实环境中完成动作。动作会带来状态变化，也会带来不可逆的代价，因此上下文不能只是聊天历史，而应当成为任务边界。\n\n## 一个可用 Skill 的最低要求\n\n一个可用的 skill 至少要说明：\n\n1. 何时触发\n2. 需要哪些输入\n3. 允许调用什么工具\n4. 如何判断成功\n5. 失败时怎样退出\n\n> 缺少验证标准的工具调用，只是自动化，不是可靠能力。\n\n## 少而清晰的工具\n\n工具越多并不意味着能力越强。更多工具会扩大选择空间，也会增加错误组合。高质量封装往往依靠更少的入口、更清晰的中间状态和更明确的停止条件。\n\n## 我的理解\n\n我把 skill 看作一组经过压缩的工作方法。它把领域经验写进执行路径，让模型不必每次都从空白上下文重新发明流程。"
+    },
+    {
+      "id": "personal-system-repair",
+      "title": "自我管理的关键不是自律，而是修复",
+      "date": "2026-10-08",
+      "topicId": "personal-system",
+      "groupId": "system-principles",
+      "kind": "thought",
+      "status": "evergreen",
+      "author": "我心如明月",
+      "source": "个人运行系统",
+      "summary": "当行动偏离时，先看场景和代价，再改流程。把一切归因于意志力，通常会掩盖真正的问题。",
+      "tags": [
+        "个人系统",
+        "行为",
+        "复盘",
+        "修复"
+      ],
+      "markdown": "## 自律叙事的问题\n\n自律叙事最有吸引力的一点，是它把复杂问题压缩成一个人格判断：做到了就是足够好，没做到就是不够强。但这种解释无法告诉我下一次应该改变什么。\n\n## 从人格判断回到场景\n\n更有效的顺序是记录触发场景、实际行为和代价。\n\n例如不是“我又拖延了”，而是：\n\n> 任务定义模糊时，我会转去整理工具，因为它能立刻带来完成感。\n\n后者可以被设计，前者只能被责备。\n\n## 修复不是重来\n\n修复也不等于全面重来。它可能只是把任务完成标准写清楚，把手机放到另一个房间，或为一次失约发出明确说明。\n\n一个系统真正有用的标志，是在偏离之后仍然能把我带回下一步。"
+    },
+    {
+      "id": "project-documentation",
+      "title": "项目文档也是一种产品界面",
+      "date": "2026-11-18",
+      "topicId": "content-production",
+      "groupId": "content-project-docs",
+      "kind": "article",
+      "status": "growing",
+      "author": "我心如明月",
+      "source": "数字花园项目",
+      "summary": "文档不是交付后的补充，而是让用户理解产品判断、技术取舍和后续维护方式的第二层界面。",
+      "tags": [
+        "文档",
+        "产品",
+        "表达",
+        "维护"
+      ],
+      "markdown": "## 结果之外\n\n一个页面只能展示结果，文档则让人理解结果为什么长成这样。对作品集来说，示例证明项目可以运行，文档证明作者知道它为何可以被维护。\n\n## 文档需要回答什么\n\n有效文档不需要把过程写成流水账。它只回答几个高价值问题：\n\n- 目标是什么\n- 哪些限制真实存在\n- 关键取舍为什么发生\n- 下一位维护者应该从哪里开始\n\n## 文档也有信息架构\n\n把文档当成产品界面，意味着它同样需要清晰入口和可验证的下一步。读者不应该在完成阅读后仍不知道如何启动项目。"
+    },
+    {
+      "id": "year-review-2026",
+      "title": "2026：把分散项目收束成一套系统",
+      "date": "2026-12-07",
+      "topicId": "annual-review",
+      "groupId": "review-2026",
+      "kind": "review",
+      "status": "growing",
+      "author": "我心如明月",
+      "source": "2026 年度复盘",
+      "summary": "今年最重要的变化，不是建立更多系统，而是开始理解系统之间如何互相供给。",
+      "tags": [
+        "年度复盘",
+        "项目",
+        "系统",
+        "长期主义"
+      ],
+      "markdown": "## 三个分散的方向\n\n年初时，阅读、工作管理和 AI 学习是三个彼此分散的方向。每一个都能产生局部成果，却很难回答这些成果最终在共同积累什么。\n\n## 第一次形成循环\n\n阅读工作台让输入抵达具体位置与复习动作，个人运行系统让行动留下证据，数字花园开始把这些过程重新组织成可以连续阅读的内容。\n\n三者第一次形成输入、行动、表达的循环。\n\n## 不再同时改造所有领域\n\n今年也放弃了同时改进所有领域的幻想。更现实的方式是一周只改一个系统问题，用事实判断它是否真的带来变化。\n\n> 作品的价值不只在结果，还在于它是否保留了下一次做决定时需要的上下文。"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "garden-authoring-2026",
+      "date": "2026-12-09",
+      "type": "method",
+      "title": "数字花园开放编辑与协作",
+      "description": "笔记上传、Markdown 编辑、项目自主排布与公开评价进入同一套工作流。",
+      "targetId": null
+    }
+  ]
+}

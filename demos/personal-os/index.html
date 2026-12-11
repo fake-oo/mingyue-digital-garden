@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>我心如明月 · 个人运行系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="主导航">
+      <a class="brand" href="#today" aria-label="返回今日">
+        <span class="brand-mark">心</span>
+        <span class="brand-copy">
+          <strong>我心如明月</strong>
+          <small>个人运行系统</small>
+        </span>
+      </a>
+
+      <nav class="rail-nav">
+        <button class="nav-item is-active" type="button" data-view="today" aria-selected="true">
+          <i data-lucide="sun"></i><span>今日</span>
+        </button>
+        <button class="nav-item" type="button" data-view="review" aria-selected="false">
+          <i data-lucide="book-open-check"></i><span>复盘</span>
+        </button>
+        <button class="nav-item" type="button" data-view="baseline" aria-selected="false">
+          <i data-lucide="activity"></i><span>基线</span>
+        </button>
+        <button class="nav-item" type="button" data-view="direction" aria-selected="false">
+          <i data-lucide="compass"></i><span>方向</span>
+        </button>
+        <button class="nav-item" type="button" data-view="method" aria-selected="false">
+          <i data-lucide="waypoints"></i><span>方法</span>
+        </button>
+      </nav>
+
+      <div class="rail-foot">
+        <p><i data-lucide="shield-check"></i>数据只保存在这台设备的浏览器里。</p>
+        <div class="rail-actions">
+          <button class="text-button" id="export-data" type="button">
+            <i data-lucide="download"></i>导出备份
+          </button>
+          <button class="text-button danger" id="reset-data" type="button">
+            <i data-lucide="rotate-ccw"></i>清空记录
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="view is-visible" id="view-today" data-view-panel="today">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow" id="today-label">今天</p>
+            <h1>先定一件事，再让行动说话。</h1>
+            <p class="page-intro">不追求把一天塞满。先完成一个真正重要的结果，再留下关于品格、关系和成长的证据。</p>
+          </div>
+          <div class="date-switcher" aria-label="切换日期">
+            <button class="icon-button" id="prev-day" type="button" title="前一天" aria-label="前一天">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button class="date-chip" id="today-button" type="button">回到今天</button>
+            <button class="icon-button" id="next-day" type="button" title="后一天" aria-label="后一天">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="focus-band" aria-labelledby="focus-title">
+          <div>
+            <p class="focus-kicker">当前 14 天实验</p>
+            <h2 id="focus-title">稳定完成唯一关键结果，并在晚上留下证据。</h2>
+          </div>
+          <div class="focus-band-meta">
+            <span id="day-state">尚未定盘</span>
+            <strong id="today-progress">0 / 6</strong>
+            <small>行动证据</small>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel panel-main" aria-labelledby="setup-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">早晨 · 约 5 分钟</p>
+                <h2 id="setup-title">今日定盘</h2>
+              </div>
+              <span class="status-pill" id="plan-status">等待定盘</span>
+            </div>
+
+            <label class="field">
+              <span>今天我要以怎样的方式行动？</span>
+              <input data-bind="identity" id="identity" type="text" autocomplete="off" placeholder="例如：冷静、诚实、先做困难的事">
+            </label>
+
+            <label class="field field-emphasis">
+              <span>唯一关键结果</span>
+              <input data-bind="oneThing" id="one-thing" type="text" autocomplete="off" placeholder="只写一个：今天结束时，什么结果会让这一天值得？">
+            </label>
+
+            <div class="two-column">
+              <fieldset class="field compact-field">
+                <legend>此刻能量</legend>
+                <div class="segments" id="energy-segments" role="group" aria-label="此刻能量">
+                  <button type="button" data-energy="1">1</button>
+                  <button type="button" data-energy="2">2</button>
+                  <button type="button" data-energy="3">3</button>
+                  <button type="button" data-energy="4">4</button>
+                  <button type="button" data-energy="5">5</button>
+                </div>
+                <small>1 = 枯竭，5 = 充沛。安排必须尊重真实状态。</small>
+              </fieldset>
+
+              <label class="field compact-field">
+                <span>最可能阻碍我的事</span>
+                <input data-bind="friction" type="text" autocomplete="off" placeholder="例如：醒来先刷手机、怕失败而拖延">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>如果阻碍出现，我就……</span>
+              <input data-bind="ifThen" type="text" autocomplete="off" placeholder="例如：把手机放到另一个房间，先做 10 分钟">
+            </label>
+
+            <div class="task-block">
+              <div class="task-block-head">
+                <div>
+                  <h3>今天的三块石头</h3>
+                  <p>第一项是唯一关键结果；其余两项必须为它让路。</p>
+                </div>
+                <button class="small-button" id="add-task" type="button">
+                  <i data-lucide="plus"></i>加一项
+                </button>
+              </div>
+              <div class="task-list" id="task-list"></div>
+            </div>
+          </section>
+
+          <aside class="panel side-panel" aria-labelledby="compass-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">全天 · 不超过 3 分钟</p>
+                <h2 id="compass-title">行动证据</h2>
+              </div>
+            </div>
+            <p class="side-intro">勾选事实，不勾选幻想。证据只描述今天实际发生了什么。</p>
+            <div class="evidence-list" id="evidence-list"></div>
+            <div class="mini-rule">
+              <i data-lucide="triangle-alert"></i>
+              <p>如果今天没有做到，不要补勾。把真实卡点写进晚间复盘。</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="panel track-panel" aria-labelledby="track-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">全天节奏</p>
+              <h2 id="track-title">五段行动轨道</h2>
+            </div>
+            <span class="quiet-note">守住节奏，不必守住完美</span>
+          </div>
+          <div class="track-grid">
+            <article class="track-step">
+              <span class="step-time">起身后 · 10 分钟</span>
+              <h3>身体与定盘</h3>
+              <p>喝水、见光、活动身体；写下身份、唯一结果与第一动作。</p>
+            </article>
+            <article class="track-step">
+              <span class="step-time">黄金段 · 90 分钟</span>
+              <h3>深度推进</h3>
+              <p>关闭消息，只推进唯一关键结果。卡住时先写下一步，不切换战场。</p>
+            </article>
+            <article class="track-step">
+              <span class="step-time">午后 · 25 分钟</span>
+              <h3>学习与输出</h3>
+              <p>学习后立刻用自己的话写下三句结论，或产出一个可验证的小作品。</p>
+            </article>
+            <article class="track-step">
+              <span class="step-time">傍晚 · 10 分钟</span>
+              <h3>真实连接</h3>
+              <p>主动联系一个人：感谢、澄清、道歉、求助，或认真倾听。</p>
+            </article>
+            <article class="track-step">
+              <span class="step-time">睡前 · 8 分钟</span>
+              <h3>晚间镜子</h3>
+              <p>记录好行为、伤害与代价、回避、修复和明天第一动作。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel mirror-panel" aria-labelledby="mirror-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">晚间 · 约 8 分钟</p>
+              <h2 id="mirror-title">晚间镜子</h2>
+            </div>
+            <button class="primary-button" id="go-review" type="button">
+              查看本周复盘<i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+
+          <p class="mirror-intro">这里不做人格审判。只区分“我做了一个有影响的行为”和“我是一个怎样的人”。可以犯错，但必须看见代价并修复。</p>
+
+          <div class="mirror-grid">
+            <label class="field">
+              <span>今天做了什么好事？</span>
+              <textarea data-bind="good" rows="3" placeholder="具体到行为与影响：我完成了什么、帮助了谁、守住了什么原则？"></textarea>
+            </label>
+            <label class="field">
+              <span>今天造成了什么伤害或代价？</span>
+              <textarea data-bind="harm" rows="3" placeholder="对他人、对自己、对工作：拖延、失言、消耗、逃避了什么？"></textarea>
+            </label>
+            <label class="field">
+              <span>我在回避什么？</span>
+              <textarea data-bind="avoidance" rows="3" placeholder="那件明知道重要、却一直不面对的事是什么？"></textarea>
+            </label>
+            <label class="field">
+              <span>今天可以怎样修复？</span>
+              <textarea data-bind="repair" rows="3" placeholder="一句道歉、一次澄清、一个补交付、十分钟整理，都算修复。"></textarea>
+            </label>
+            <label class="field">
+              <span>今天证明了什么？</span>
+              <textarea data-bind="lesson" rows="3" placeholder="不是励志口号，而是一条下次能指导行动的证据。"></textarea>
+            </label>
+            <label class="field">
+              <span>明天的第一动作</span>
+              <textarea data-bind="tomorrow" rows="3" placeholder="明早坐下后的第一个具体动作，必须在 10 分钟内能开始。"></textarea>
+            </label>
+          </div>
+
+          <div class="mirror-score">
+            <div>
+              <span class="score-label">今日行动证据</span>
+              <strong id="mirror-score">0%</strong>
+            </div>
+            <div class="score-rail" aria-hidden="true"><span id="mirror-score-bar"></span></div>
+            <p id="mirror-score-copy">先完成定盘，再看今天的证据。</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-review" data-view-panel="review">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">每周 · 约 30 分钟</p>
+            <h1>先看证据，再解释自己。</h1>
+            <p class="page-intro">复盘不是总结感受，而是找出重复模式、决定停止什么、开始什么，并把下一周写进日历。</p>
+          </div>
+          <button class="secondary-button" id="copy-review" type="button">
+            <i data-lucide="copy"></i>复制复盘摘要
+          </button>
+        </header>
+
+        <div class="metric-grid" id="weekly-metrics">
+          <article class="metric-card">
+            <span>记录天数</span>
+            <strong id="metric-days">0</strong>
+            <small>本周留下证据的天数</small>
+          </article>
+          <article class="metric-card">
+            <span>关键结果</span>
+            <strong id="metric-focus-rate">0%</strong>
+            <small>唯一关键结果完成率</small>
+          </article>
+          <article class="metric-card">
+            <span>勇气行动</span>
+            <strong id="metric-courage">0</strong>
+            <small>做了重要但令人不适的事</small>
+          </article>
+          <article class="metric-card">
+            <span>平均能量</span>
+            <strong id="metric-energy">—</strong>
+            <small>避免把疲劳误判为意志薄弱</small>
+          </article>
+        </div>
+
+        <section class="panel trend-panel" aria-labelledby="trend-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">近 14 天</p>
+              <h2 id="trend-title">证据轨迹</h2>
+            </div>
+            <div class="trend-legend">
+              <span><i class="legend-dot focus"></i>关键结果</span>
+              <span><i class="legend-dot learn"></i>学习</span>
+              <span><i class="legend-dot connect"></i>连接</span>
+              <span><i class="legend-dot courage"></i>勇气</span>
+            </div>
+          </div>
+          <div class="trend-list" id="trend-list"></div>
+        </section>
+
+        <section class="panel weekly-form" aria-labelledby="weekly-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">一周只改一个系统问题</p>
+              <h2 id="weekly-title">本周校准</h2>
+            </div>
+            <span class="week-label" id="week-label"></span>
+          </div>
+
+          <div class="two-column">
+            <label class="field">
+              <span>本周最有价值的三项结果</span>
+              <textarea data-weekly="wins" rows="4" placeholder="结果、证据、对他人的影响。"></textarea>
+            </label>
+            <label class="field">
+              <span>反复出现的问题</span>
+              <textarea data-weekly="problem" rows="4" placeholder="不要写“我不够自律”。写清时间、场景、触发条件与代价。"></textarea>
+            </label>
+            <label class="field">
+              <span>真正的根因</span>
+              <textarea data-weekly="rootCause" rows="4" placeholder="缺优先级、缺能量、缺技能、缺反馈、目标冲突，还是奖励机制错误？"></textarea>
+            </label>
+            <label class="field">
+              <span>需要修复的关系或承诺</span>
+              <textarea data-weekly="repair" rows="4" placeholder="具体到姓名、事项、时间。修复不是解释，而是行动。"></textarea>
+            </label>
+          </div>
+
+          <div class="decision-grid">
+            <label class="field">
+              <span>停止</span>
+              <textarea data-weekly="stop" rows="3" placeholder="哪件事投入很多，却没有产生重要结果？"></textarea>
+            </label>
+            <label class="field">
+              <span>继续</span>
+              <textarea data-weekly="continue" rows="3" placeholder="哪件有效的事值得被保护、重复和标准化？"></textarea>
+            </label>
+            <label class="field">
+              <span>开始</span>
+              <textarea data-weekly="start" rows="3" placeholder="下周只新增一个最小行动，不要新增整套计划。"></textarea>
+            </label>
+          </div>
+
+          <div class="two-column weekly-bottom">
+            <label class="field field-emphasis">
+              <span>下周唯一关键结果</span>
+              <input data-weekly="nextOneThing" type="text" placeholder="一个结果，而不是一份任务清单">
+            </label>
+            <label class="field">
+              <span>已经放进日历的时间</span>
+              <input data-weekly="calendar" type="text" placeholder="例如：周二、周四 9:00–10:30">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>对自己的诚实提醒</span>
+            <textarea data-weekly="truth" rows="3" placeholder="一句下周必须记住的话。它应当能改变具体行为。"></textarea>
+          </label>
+        </section>
+      </section>
+
+      <section class="view" id="view-baseline" data-view-panel="baseline">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">前 14 天 · 只观察，不急着定性</p>
+            <h1>用证据找到真正的问题。</h1>
+            <p class="page-intro">在数据不足时，“我最大的问题”很容易变成情绪结论。先连续记录 14 天，再寻找重复出现的代价、逃避和失败场景。</p>
+          </div>
+          <div class="baseline-badge">
+            <span>基线进度</span>
+            <strong id="baseline-progress">0 / 14</strong>
+          </div>
+        </header>
+
+        <div class="diagnosis-strip">
+          <article>
+            <span>当前工作假设</span>
+            <h2>方向多，反馈闭环弱。</h2>
+            <p>你并不缺向上的愿望，更可能缺的是：同一时间只处理一个高杠杆问题的规则。</p>
+          </article>
+          <article>
+            <span>暂时不下结论</span>
+            <h2>让模式重复三次，再称它为问题。</h2>
+            <p>如果某个卡点在 14 天内反复出现，并持续造成代价，它才从“事件”升级为“系统问题”。</p>
+          </article>
+        </div>
+
+        <div class="content-grid baseline-grid">
+          <section class="panel panel-main" aria-labelledby="audit-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">生活审计 · 只填一次</p>
+                <h2 id="audit-title">现状与资源</h2>
+              </div>
+              <span class="status-pill">诚实优先</span>
+            </div>
+            <div class="audit-grid">
+              <label class="field">
+                <span>90 天后，怎样才算明显更好？</span>
+                <textarea data-audit="success" rows="3" placeholder="写得可观察：收入、作品、关系、体能、情绪稳定性……"></textarea>
+              </label>
+              <label class="field">
+                <span>最近反复抱怨的三件事</span>
+                <textarea data-audit="complaints" rows="3" placeholder="抱怨背后通常藏着未承担的责任或未提出的需求。"></textarea>
+              </label>
+              <label class="field">
+                <span>我最常回避的困难</span>
+                <textarea data-audit="avoidance" rows="3" placeholder="那个一想到就紧张、却影响很大的场景是什么？"></textarea>
+              </label>
+              <label class="field">
+                <span>我最常违背的承诺</span>
+                <textarea data-audit="promises" rows="3" placeholder="对别人，也对自己。不要只写“早睡”。"></textarea>
+              </label>
+              <label class="field">
+                <span>我希望成为怎样的人？</span>
+                <textarea data-audit="identity" rows="3" placeholder="不是职位，而是别人能稳定观察到的品格与行动方式。"></textarea>
+              </label>
+              <label class="field">
+                <span>如果只能先解决一个问题</span>
+                <textarea data-audit="oneProblem" rows="3" placeholder="选那个解决后能带动其他领域的问题。"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <aside class="panel side-panel resource-panel" aria-labelledby="resource-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">结构性检查</p>
+                <h2 id="resource-title">我可能缺什么？</h2>
+              </div>
+            </div>
+            <div class="resource-list">
+              <label class="resource-item">
+                <input data-resource="time" type="checkbox">
+                <span><strong>时间</strong><small>是否有稳定的、不被切碎的时间块？</small></span>
+              </label>
+              <label class="resource-item">
+                <input data-resource="energy" type="checkbox">
+                <span><strong>能量</strong><small>睡眠、饮食、运动是否持续拖累执行？</small></span>
+              </label>
+              <label class="resource-item">
+                <input data-resource="skill" type="checkbox">
+                <span><strong>能力</strong><small>是否缺少完成任务所需的方法或训练？</small></span>
+              </label>
+              <label class="resource-item">
+                <input data-resource="feedback" type="checkbox">
+                <span><strong>反馈</strong><small>是否没人能指出盲点、验收结果？</small></span>
+              </label>
+              <label class="resource-item">
+                <input data-resource="support" type="checkbox">
+                <span><strong>支持</strong><small>是否缺少同伴、导师、协作者或现实帮助？</small></span>
+              </label>
+              <label class="resource-item">
+                <input data-resource="money" type="checkbox">
+                <span><strong>资源</strong><small>金钱、工具或信息是否构成硬约束？</small></span>
+              </label>
+            </div>
+            <label class="field resource-note">
+              <span>当前最大的现实约束</span>
+              <textarea data-audit="constraint" rows="3" placeholder="只选一个，并用事实说明它如何限制你。"></textarea>
+            </label>
+          </aside>
+        </div>
+
+        <section class="panel diagnosis-panel" aria-labelledby="diagnosis-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">14 天后回答</p>
+              <h2 id="diagnosis-title">诊断，而不是自责</h2>
+            </div>
+          </div>
+          <div class="diagnosis-questions">
+            <label class="field">
+              <span>什么场景最稳定地让我偏离目标？</span>
+              <textarea data-audit="pattern" rows="3" placeholder="例如：任务模糊时，我会转而整理工具和寻找新方法。"></textarea>
+            </label>
+            <label class="field">
+              <span>什么代价已经不能再忽视？</span>
+              <textarea data-audit="cost" rows="3" placeholder="关系、健康、收入、机会或自我信任。"></textarea>
+            </label>
+            <label class="field">
+              <span>未来 30 天真正要解决的问题</span>
+              <textarea data-audit="currentProblem" rows="3" placeholder="必须小到一个系统动作可以改变它。"></textarea>
+            </label>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-direction" data-view-panel="direction">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">方向 · 每月校准一次</p>
+            <h1>野心需要坐标，激情需要证据。</h1>
+            <p class="page-intro">真正可持续的激情，不是每天都很亢奋，而是清楚自己为何承担困难，并不断看到行动产生的变化。</p>
+          </div>
+        </header>
+
+        <section class="panel direction-panel" aria-labelledby="direction-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">从身份到下一步</p>
+              <h2 id="direction-title">四层方向</h2>
+            </div>
+          </div>
+          <div class="direction-steps">
+            <label class="direction-step">
+              <span>01 · 三年身份</span>
+              <textarea data-direction="identity3y" rows="3" placeholder="三年后，我希望别人因为什么行为与成果信任我？"></textarea>
+            </label>
+            <label class="direction-step">
+              <span>02 · 一年成果</span>
+              <textarea data-direction="outcome1y" rows="3" placeholder="一年后，哪三个可验证结果能证明方向正确？"></textarea>
+            </label>
+            <label class="direction-step">
+              <span>03 · 90 天主战场</span>
+              <textarea data-direction="priority90d" rows="3" placeholder="这 90 天，哪个问题最值得优先解决？"></textarea>
+            </label>
+            <label class="direction-step">
+              <span>04 · 本周实验</span>
+              <textarea data-direction="experiment" rows="3" placeholder="用最小成本验证什么？成功与失败的标准是什么？"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel wheel-panel" aria-labelledby="wheel-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">六维生活盘 · 1–10 分</p>
+              <h2 id="wheel-title">在哪里投入，才最带动全局？</h2>
+            </div>
+            <p class="wheel-tip">分数不是人生评分，只用于比较当前资源与目标差距。</p>
+          </div>
+          <div class="wheel-layout">
+            <div class="domain-list" id="domain-list"></div>
+            <aside class="lever-panel">
+              <p class="section-kicker">下月杠杆点</p>
+              <h3>一个领域突破，带动其他领域。</h3>
+              <label class="field">
+                <span>主要杠杆</span>
+                <select data-direction="lever">
+                  <option value="">请选择</option>
+                  <option value="career">职业与作品</option>
+                  <option value="capability">能力与学习</option>
+                  <option value="relationship">人际与连接</option>
+                  <option value="body">身心与能量</option>
+                  <option value="character">品格与自我信任</option>
+                  <option value="resource">资源与环境</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>为什么是现在</span>
+                <textarea data-direction="leverWhy" rows="4" placeholder="它正在造成什么代价？解决后会释放什么？"></textarea>
+              </label>
+              <label class="field">
+                <span>30 天验收证据</span>
+                <textarea data-direction="leverProof" rows="4" placeholder="怎样用事实判断它真的改善了？"></textarea>
+              </label>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel career-panel" aria-labelledby="career-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">职业与人际</p>
+              <h2 id="career-title">把野心落到可交换的价值上</h2>
+            </div>
+          </div>
+          <div class="three-column">
+            <label class="field">
+              <span>我正在积累的核心价值</span>
+              <textarea data-direction="careerValue" rows="4" placeholder="别人愿意为什么结果信任我、付费或合作？"></textarea>
+            </label>
+            <label class="field">
+              <span>90 天职业证据</span>
+              <textarea data-direction="careerProof" rows="4" placeholder="作品、业绩、案例、证书、客户反馈或职责升级。"></textarea>
+            </label>
+            <label class="field">
+              <span>需要主动建立的关系</span>
+              <textarea data-direction="network" rows="4" placeholder="三类人：学习者、同行者、能给出真实反馈的前辈。"></textarea>
+            </label>
+          </div>
+          <div class="career-rules">
+            <p><strong>任务处理：</strong>先定义完成标准，再开始；每个任务必须有下一步、负责人和时间。</p>
+            <p><strong>学习能力：</strong>每次输入必须产生一次回忆、一次应用或一次对外表达。</p>
+            <p><strong>人际交流：</strong>先理解需求与情绪，再表达立场；重要沟通必须留下明确下一步。</p>
+            <p><strong>领导自己：</strong>情绪可以存在，但不能代替决定。困难时缩小下一步，不取消方向。</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-method" data-view-panel="method">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">运行原则</p>
+            <h1>少一点自我评判，多一点可重复的系统。</h1>
+            <p class="page-intro">这套系统不要求你每天都强大。它要求你在偏离之后，更快看见、更快修复、更快回到关键行动。</p>
+          </div>
+        </header>
+
+        <section class="principle-grid" aria-label="六条原则">
+          <article class="principle-card">
+            <span>01</span>
+            <h2>一件关键结果</h2>
+            <p>成果优先于忙碌。没有明确结果时，先不要增加任务。</p>
+          </article>
+          <article class="principle-card">
+            <span>02</span>
+            <h2>证据优先于感觉</h2>
+            <p>“我想变好”不构成证据；完成、练习、沟通、修复才构成证据。</p>
+          </article>
+          <article class="principle-card">
+            <span>03</span>
+            <h2>行为不是人格</h2>
+            <p>做错事需要承担影响，但不需要把自己永久定义为失败者。</p>
+          </article>
+          <article class="principle-card">
+            <span>04</span>
+            <h2>修复优先于自责</h2>
+            <p>自责消耗能量，修复恢复信任。每次犯错都问：下一步能弥补什么？</p>
+          </article>
+          <article class="principle-card">
+            <span>05</span>
+            <h2>一周只改一个系统</h2>
+            <p>同时改睡眠、职业、社交和学习，通常等于什么都没改变。</p>
+          </article>
+          <article class="principle-card">
+            <span>06</span>
+            <h2>激情来自参与</h2>
+            <p>激情往往不是行动的前提，而是看见进步、承担意义之后产生的结果。</p>
+          </article>
+        </section>
+
+        <div class="method-layout">
+          <section class="panel method-panel" aria-labelledby="cadence-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">节奏</p>
+                <h2 id="cadence-title">日、周、月运行方式</h2>
+              </div>
+            </div>
+            <div class="cadence-list">
+              <article>
+                <span>每天 · 约 15 分钟</span>
+                <h3>定盘 5 分钟，镜子 8 分钟</h3>
+                <p>只记录事实、代价、修复与明天第一动作，不写长篇日记。</p>
+              </article>
+              <article>
+                <span>每周 · 约 30 分钟</span>
+                <h3>看数据、找重复、改一个系统</h3>
+                <p>停止无效投入，保护有效动作，把下周唯一结果排进日历。</p>
+              </article>
+              <article>
+                <span>每月 · 约 60 分钟</span>
+                <h3>校准方向、职业资产与关系网络</h3>
+                <p>检查是否在用正确方式，认真解决一个错误问题。</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel method-panel" aria-labelledby="escalation-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">问题升级机制</p>
+                <h2 id="escalation-title">同一卡点出现三次，就改变系统</h2>
+              </div>
+            </div>
+            <ol class="escalation-list">
+              <li><span>第一次</span><p>记录触发场景与代价，不下人格结论。</p></li>
+              <li><span>第二次</span><p>加入一个“如果……就……”的防护动作。</p></li>
+              <li><span>第三次</span><p>停止依赖意志力，改变环境、流程、反馈或能力结构。</p></li>
+            </ol>
+            <div class="method-warning">
+              <i data-lucide="scale"></i>
+              <p>如果问题涉及持续失眠、抑郁、焦虑、成瘾或人身安全，请把这套自我管理工具当作辅助，并尽快寻求医生或心理咨询师的专业支持。</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel first-week-panel" aria-labelledby="first-week-title">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">从今天开始</p>
+              <h2 id="first-week-title">前七天只做这五件事</h2>
+            </div>
+          </div>
+          <div class="first-week-steps">
+            <p><strong>1</strong> 每天写下一个唯一关键结果。</p>
+            <p><strong>2</strong> 每天保护一个 90 分钟深度时段。</p>
+            <p><strong>3</strong> 每天做一次 25 分钟学习输出。</p>
+            <p><strong>4</strong> 每天主动进行一次真实连接或修复。</p>
+            <p><strong>5</strong> 每晚留下好行为、代价与明天第一动作。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
