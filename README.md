@@ -2,6 +2,18 @@
 
 一个支持 Markdown 写作、专题下钻、项目自主排布、公开评价与协作建议的个人数字花园。
 
+固定在线预览：
+
+```text
+https://fake-oo.github.io/mingyue-digital-garden/
+```
+
+GitHub 仓库：
+
+```text
+https://github.com/fake-oo/mingyue-digital-garden
+```
+
 ## 启动
 
 环境要求：Node.js 20 或更高版本。
